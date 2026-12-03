@@ -2,7 +2,7 @@
 
 Biomedical Signal Processing project, 2026, topic 8.
 
-**Team:** Sebastian, Pablo and Nicolas
+**Team:** <!-- TODO: names -->
 
 ## Goal
 
@@ -27,6 +27,7 @@ data/
   README.md            naming convention and recording settings
 results/
   first_pass/          results of the first 12 recordings (development set)
+  full_dataset/        results of all 30 recordings
 docs/                  measurement protocol, notes
 ```
 
@@ -44,12 +45,25 @@ Output in `out/`:
 
 ## Status
 
-- [x] Pipeline implemented and tested on the first 12 recordings (4 participants × 3 conditions)
-- [x] Measurements of at least 10 participants
-- [ ] Final analysis on the new recordings (test set) and statistics
+- [x] Pipeline developed on the first 12 recordings (development set: 4 participants × 3 conditions)
+- [x] 10 participants × 3 conditions recorded (30 recordings)
+- [x] Pipeline run unchanged on the 18 new recordings (test set)
+- [ ] Video counts for Nicolas's recordings (from the video, not from the estimates)
+- [ ] Statistics (method comparison, conditions)
 - [ ] Report and presentation
 
-**First results** (9 recordings with a video count): the AM method had a mean absolute error of 0.5 breaths/min, and all 9 estimates were within ±2 breaths/min. See `results/first_pass/`.
+**Results on the test set** (18 new recordings, pipeline not changed after development):
+
+| Method | Mean absolute error (breaths/min) | Within ±2/min |
+|---|---|---|
+| Fused (median of methods passing the quality check) | 1.0 | 15/18 |
+| AM, only estimates passing the quality check | 0.7 | 12/12 (6 rejected) |
+| AM, all estimates | 3.3 | 13/18 |
+| BW | 2.6 | 12/18 |
+| FM | 4.6 | 10/18 |
+| LF | 4.9 | 11/18 |
+
+See `results/full_dataset/`. The development-set results are in `results/first_pass/`.
 
 ## References and tools
 

@@ -1,13 +1,31 @@
-file,participant,condition,video_breaths_per_min,recording_date,sensor_position,notes
-Adam_still_14.wav,Adam,still,14,,,
-Adam_metronome_6.wav,Adam,metronome,6,,,
-Adam_exercise_16.wav,Adam,exercise,16,,,
-Nariman_still_21.wav,Nariman,still,21,,,
-Nariman_metronome_6.wav,Nariman,metronome,6,,,
-Nariman_exercise_36.wav,Nariman,exercise,36,,,
-Pablo_still_11.wav,Pablo,still,11,,,
-Pablo_metronome_6.wav,Pablo,metronome,6,,,69 s silence at start (trimmed in code)
-Pablo_exercise_15.wav,Pablo,exercise,15,,,8 s silence at start (trimmed in code)
-Nicolas_still.wav,Nicolas,still,,,,video count missing; ~1.4 % clipping (gain too high)
-Nicolas_metronome.wav,Nicolas,metronome,,,,video count missing; ~1.4 % clipping (gain too high)
-Nicolas_exercise.wav,Nicolas,exercise,,,,video count missing; ~1.0 % clipping (gain too high)
+file,participant,condition,video_breaths_per_min,dataset,recording_date,sensor_position,clipping_pct,notes
+Adam_still_14.wav,Adam,still,14,development,,,0.0,
+Adam_metronome_6.wav,Adam,metronome,6,development,,,0.0,
+Adam_exercise_16.wav,Adam,exercise,16,development,,,0.0,
+Nariman_still_21.wav,Nariman,still,21,development,,,0.0,
+Nariman_metronome_6.wav,Nariman,metronome,6,development,,,0.0,
+Nariman_exercise_36.wav,Nariman,exercise,36,development,,,0.0,
+Pablo_still_11.wav,Pablo,still,11,development,,,0.0,
+Pablo_metronome_6.wav,Pablo,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
+Pablo_exercise_15.wav,Pablo,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
+Nicolas_still.wav,Nicolas,still,,development,,,1.35,video count missing; clipping (gain too high)
+Nicolas_metronome.wav,Nicolas,metronome,,development,,,1.39,video count missing; clipping (gain too high)
+Nicolas_exercise.wav,Nicolas,exercise,,development,,,1.02,video count missing; clipping (gain too high)
+aayushma_stand_13_.wav,Aayushma,stand,13,test,,,0.0,
+aayushma_metronome_6.wav,Aayushma,metronome,6,test,,,0.0,
+aayushma_exercise_23_.wav,Aayushma,exercise,23,test,,,0.0,
+adi_stand_9.wav,Adi,stand,9,test,,,0.0,
+adi_metronome_6.wav,Adi,metronome,6,test,,,0.0,
+adi_exercise_14.wav,Adi,exercise,14,test,,,0.05,
+anam_stand_20.wav,Anam,stand,20,test,,,0.0,
+anam_metronome_6.wav,Anam,metronome,6,test,,,0.0,
+anam_exercise_24.wav,Anam,exercise,24,test,,,0.0,
+dings_stand_10.wav,Dings,stand,10,test,,,0.06,participant name missing; converted from .aup4 (lossless)
+dings_metronome_6.wav,Dings,metronome,6,test,,,0.32,participant name missing; converted from .aup4 (lossless); clipping (gain too high)
+dings_exercise_14.wav,Dings,exercise,14,test,,,1.21,participant name missing; converted from .aup4 (lossless); clipping (gain too high)
+mario_stand_13.wav,Mario,stand,13,test,,,0.02,
+mario_metronome_6.wav,Mario,metronome,6,test,,,0.01,
+mario_exercise_19.wav,Mario,exercise,19,test,,,1.39,clipping (gain too high)
+will_stand_22.wav,Will,stand,22,test,,,0.0,
+will_metronome_6_.wav,Will,metronome,6,test,,,0.0,first 2 s cut in Audacity before export
+will_exercise_24_.wav,Will,exercise,24,test,,,0.0,

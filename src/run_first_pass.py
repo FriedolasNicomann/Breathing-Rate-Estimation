@@ -23,7 +23,7 @@ import numpy as np
 from pcg_resp import FS_RESP, FS_WORK, SQI_MIN, analyse
 
 METHODS = ["AM", "FM", "BW", "LF"]
-NAME_RE = re.compile(r"^(?P<pid>[A-Za-z]+)_(?P<cond>[a-z]+)(?:_(?P<ref>\d+(?:\.\d+)?))?$")
+NAME_RE = re.compile(r"^(?P<pid>[A-Za-z]+)_(?P<cond>[A-Za-z]+)(?:_(?P<ref>\d+(?:\.\d+)?))?_*$")
 
 
 def parse_name(path):
@@ -32,7 +32,7 @@ def parse_name(path):
     if not m:
         return stem, None, None
     ref = float(m["ref"]) if m["ref"] else np.nan
-    return m["pid"].capitalize(), m["cond"], ref
+    return m["pid"].capitalize(), m["cond"].lower(), ref
 
 
 def diagnostic_figure(res, ref, out_png):
@@ -107,8 +107,8 @@ def main(data_dir, out_dir):
               f"SD={summary[k][2]:4.1f}  within+-2={within2:5.1f}%  n={e.size}")
 
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
-    mk = {"still": "o", "metronome": "s", "exercise": "^"}
-    col = {"still": "#1f77b4", "metronome": "#2ca02c", "exercise": "#d62728"}
+    mk = {"still": "o", "stand": "D", "metronome": "s", "exercise": "^"}
+    col = {"still": "#1f77b4", "stand": "#9467bd", "metronome": "#2ca02c", "exercise": "#d62728"}
     for r in lab:
         ax[0].scatter(r["ref_bpm"], r["fused_bpm"], marker=mk.get(r["condition"], "x"),
                       color=col.get(r["condition"], "0.4"), s=55, label=r["condition"])
