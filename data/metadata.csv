@@ -1,0 +1,13 @@
+file,participant,condition,video_breaths_per_min,recording_date,sensor_position,notes
+Adam_still_14.wav,Adam,still,14,,,
+Adam_metronome_6.wav,Adam,metronome,6,,,
+Adam_exercise_16.wav,Adam,exercise,16,,,
+Nariman_still_21.wav,Nariman,still,21,,,
+Nariman_metronome_6.wav,Nariman,metronome,6,,,
+Nariman_exercise_36.wav,Nariman,exercise,36,,,
+Pablo_still_11.wav,Pablo,still,11,,,
+Pablo_metronome_6.wav,Pablo,metronome,6,,,69 s silence at start (trimmed in code)
+Pablo_exercise_15.wav,Pablo,exercise,15,,,8 s silence at start (trimmed in code)
+Nicolas_still.wav,Nicolas,still,,,,video count missing; ~1.4 % clipping (gain too high)
+Nicolas_metronome.wav,Nicolas,metronome,,,,video count missing; ~1.4 % clipping (gain too high)
+Nicolas_exercise.wav,Nicolas,exercise,,,,video count missing; ~1.0 % clipping (gain too high)

@@ -1,0 +1,21 @@
+# Raw recordings are large and contain participant data: keep them out of Git
+data/raw/*
+!data/raw/.gitkeep
+*.wav
+*.mp4
+*.mov
+*.aup3
+*.aup4
+
+# Generated output (re-create with the scripts)
+out/
+results/**/figures/
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

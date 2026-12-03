@@ -1,0 +1,13 @@
+file,participant,condition,ref_bpm,duration_s,trimmed_start_s,clip_pct,hr_bpm,n_beats,bad_intervals,amp_outliers,AM_bpm,AM_sqi,FM_bpm,FM_sqi,BW_bpm,BW_sqi,LF_bpm,LF_sqi,fused_bpm
+Adam_exercise_16.wav,Adam,exercise,16.0,60.8,0.0,0.0,107.0,108,20,2,14.9,0.28,19.4,0.22,14.5,0.37,26.8,0.36,20.7
+Adam_metronome_6.wav,Adam,metronome,6.0,60.6,0.0,0.0,95.0,95,24,3,6.0,0.46,20.2,0.26,11.8,0.47,17.7,0.25,8.9
+Adam_still_14.wav,Adam,still,14.0,60.8,0.0,0.0,95.7,96,27,3,14.3,0.59,14.6,0.33,14.3,0.62,28.7,0.33,14.3
+Nicolas_exercise.wav,Nicolas,exercise,nan,61.2,0.0,1.02,84.2,85,7,6,18.3,0.42,17.9,0.25,9.0,0.44,37.3,0.21,13.7
+Nicolas_metronome.wav,Nicolas,metronome,nan,61.4,0.0,1.39,83.7,84,5,2,5.7,0.26,5.9,0.52,5.6,0.2,12.4,0.23,5.9
+Nicolas_still.wav,Nicolas,still,nan,63.2,0.0,1.35,82.7,87,12,6,9.5,0.31,22.3,0.27,19.2,0.32,9.8,0.59,9.8
+Pablo_exercise_15.wav,Pablo,exercise,15.0,60.5,8.3,0.0,104.7,105,12,5,14.7,0.6,14.4,0.35,14.8,0.48,14.4,0.39,14.7
+Pablo_metronome_6.wav,Pablo,metronome,6.0,61.6,68.8,0.0,102.0,104,10,1,6.0,0.83,6.0,0.65,6.0,0.67,16.8,0.25,6.0
+Pablo_still_11.wav,Pablo,still,11.0,61.4,0.0,0.0,95.7,97,25,3,9.7,0.71,7.9,0.43,9.8,0.74,24.1,0.19,9.7
+Nariman_exercise_36.wav,Nariman,exercise,36.0,60.4,0.0,0.0,112.2,112,0,2,35.5,0.66,7.5,0.59,35.6,0.57,35.9,0.71,35.5
+Nariman_metronome_6.wav,Nariman,metronome,6.0,60.1,0.0,0.0,92.7,92,8,0,5.9,0.75,6.6,0.43,5.9,0.57,5.8,0.26,5.9
+Nariman_still_21.wav,Nariman,still,21.0,60.2,0.0,0.0,95.4,95,0,0,20.3,0.58,5.6,0.36,21.0,0.49,21.0,0.52,20.6
