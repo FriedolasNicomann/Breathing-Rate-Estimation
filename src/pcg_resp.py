@@ -167,7 +167,8 @@ def robust_outliers(x: np.ndarray, k: int = 5, n_sigma: float = 5.0):
 
 # ---------------------------------------------------------------- surrogates
 def to_resp_signal(t: np.ndarray, v: np.ndarray, t_end: float) -> np.ndarray:
-    tt = np.arange(t[0], min(t[-1], t_end), 1 / FS_RESP)
+    # grid on multiples of 1/FS_RESP, so all surrogates share the same time axis
+    tt = np.arange(np.ceil(t[0] * FS_RESP), np.floor(min(t[-1], t_end) * FS_RESP) + 1) / FS_RESP
     if len(tt) < FS_RESP * 15:
         return np.array([])
     y = interp1d(t, v, kind="cubic")(tt)
@@ -233,10 +234,13 @@ def estimate(y: np.ndarray, fs: float, estimator: str, harmonic_check: bool):
     return band_peak(f, P, harmonic_check)
 
 
-def first_principal_component(ys: list[np.ndarray]) -> np.ndarray:
-    ys = [y for y in ys if y.size]
-    if not ys:
+def first_principal_component(ys: list[np.ndarray], starts: list[int]) -> np.ndarray:
+    """First PC of the surrogates; starts = first grid sample of each, used to align them in time."""
+    ok = [(y, s) for y, s in zip(ys, starts) if y.size]
+    if not ok:
         return np.array([])
+    s0 = max(s for _, s in ok)
+    ys = [y[s0 - s:] for y, s in ok]
     n = min(len(y) for y in ys)
     X = np.column_stack([(y[:n] - y[:n].mean()) / (y[:n].std() + 1e-12) for y in ys])
     _, _, vt = np.linalg.svd(X, full_matrices=False)
@@ -284,7 +288,9 @@ def analyse(path: str, name: str | None = None, envelope: str = "hilbert",
         "BW": slow_component(env, fs),
         "LF": slow_component(x, fs),
     }
-    surrog["PCA"] = first_principal_component([surrog[k] for k in METHODS])
+    start = {"AM": int(np.ceil(t_b[0] * FS_RESP)), "BW": 0, "LF": 0,
+             "FM": int(np.ceil(t_mid[ok_int][0] * FS_RESP)) if ok_int.sum() > 10 else 0}
+    surrog["PCA"] = first_principal_component([surrog[k] for k in METHODS], [start[k] for k in METHODS])
 
     rates, sqis, spectra = {}, {}, {}
     for est in ESTIMATORS:

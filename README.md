@@ -16,7 +16,7 @@ We estimate the breathing rate from phonocardiogram (PCG, heart sound) recording
 | **LF** | low-frequency (< 1 Hz) content of the raw signal |
 | **PCA** | first principal component of the four above |
 
-The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index, with a check for a peak at half the frequency (harmonic check). All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
+The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index. A check for a peak at half the frequency (harmonic check) is applied to every spectrum, but it never changed the main estimate; it only matters for the median and PCA fusion. All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
 
 ## Repository structure
 
@@ -48,7 +48,7 @@ python src/analysis.py results/v2 data/raw
 
 10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name. Subject 08 has no video count yet, so 27 recordings are labelled.
 
-Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: every choice (envelope, fusion rule, AR order, harmonic check) was made on them only. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**.
+Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: the parameters (envelope, fusion rule, AR order) were chosen on them only. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**. The test set is not fully blind: the first version of the pipeline had already been run on all 30 recordings (`results/full_dataset`), and the idea of the harmonic check came from the metronome errors of subjects 02 and 10 in that run.
 
 ## Results (current pipeline, `results/v2`)
 
@@ -57,7 +57,9 @@ Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: 
 | Development | 9 | 0.43 | -0.37 | -1.5 to 0.8 | 9/9 |
 | Test | 18 | 1.09 | -0.32 | -4.1 to 3.4 | 14/18 |
 
-On the test set the main estimate is better than every single surrogate (Welch AM 1.8, BW 2.0, FM 2.9, LF 3.5 breaths/min). The AR spectrum is close to Welch for AM (1.1) but worse for the other surrogates, and peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise). See `results/v2/summary_*.csv` and the figures there.
+On the test set the main estimate is better than every single surrogate (Welch AM 1.8, BW 2.0, FM 2.9, LF 3.5 breaths/min). The AR spectrum is slightly better than Welch for AM (1.7) but worse for the other surrogates and very sensitive to the model order. Peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise).
+
+Two checks against overfitting the development set. The first version (Shannon envelope, median fusion) had a test MAE of 1.03 (15/18 within 2/min): the current pipeline improved the development set (1.17 to 0.43) but not the test set. The metronome recording of subject 08 has no video count, but its rate is 6/min by protocol: the main estimate gives 23.9 there, and with this recording in the development set the highest-SQI fusion would go from 0.43 to 2.18, so the median fusion (0.76, test 1.37) or PCA (0.92, test 2.23) would have been chosen instead. See `results/v2/summary_*.csv` and the figures there.
 
 ## References and tools
 
