@@ -21,10 +21,14 @@ The breathing rate of each surrogate is estimated with a Welch periodogram, an A
 ## Repository structure
 
 ```
+README.md            this file
+report.pdf           project report
+presentation.pptx    final presentation
 src/
   pcg_resp.py        signal processing: filtering, envelope, beats, surrogates, rate estimators
   run_pipeline.py    runs the pipeline on all recordings, writes results.csv and one figure per file
   analysis.py        agreement with the video: tables, Bland-Altman, figures
+  requirements.txt   Python packages
 data/
   raw/               .wav recordings (not in Git, see data/README.md)
   metadata.csv       one row per recording
@@ -39,7 +43,7 @@ docs/                measurement protocol
 ## How to run
 
 ```bash
-pip install -r requirements.txt
+pip install -r src/requirements.txt
 python src/run_pipeline.py data/raw results/v2
 python src/analysis.py results/v2 data/raw
 ```
