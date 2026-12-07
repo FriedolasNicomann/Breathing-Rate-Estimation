@@ -12,7 +12,7 @@ To run the code, put the `.wav` files into `data/raw/` on your own computer.
 
 Example: `02_still_14.wav`. Subjects are anonymised with a two-digit ID (01 to 10), the same IDs as the folders on the shared drive.
 
-- **Conditions:** `still` / `stand` (quiet breathing, the two names come from the two recording sessions), `metronome` (paced breathing, 6/min), `exercise` (directly after light exercise)
+- **Conditions:** `still` / `stand` (standing still, quiet breathing; the two names come from the two recording sessions), `metronome` (paced breathing, 6/min), `exercise` (directly after light exercise)
 - **Video breaths per minute:** number of breaths counted in the reference video over the recording (about 60 s). Leave the number out if it has not been counted yet.
 
 ## metadata.csv

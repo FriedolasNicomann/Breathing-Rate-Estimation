@@ -31,9 +31,9 @@ import pandas as pd
 import pcg_resp as pr
 
 MAIN = dict(envelope="hilbert", harmonic_check=1, estimator="welch", method="best")
-COND = {"still": "rest", "stand": "rest", "metronome": "metronome", "exercise": "exercise"}
-COLORS = {"rest": "#257de0", "metronome": "#f47230", "exercise": "#00b894"}
-MARKERS = {"rest": "o", "metronome": "s", "exercise": "^"}
+COND = {"still": "standing", "stand": "standing", "metronome": "metronome", "exercise": "exercise"}
+COLORS = {"standing": "#257de0", "metronome": "#f47230", "exercise": "#00b894"}
+MARKERS = {"standing": "o", "metronome": "s", "exercise": "^"}
 TEXT = "#191919"
 GRID = "#d9d9d9"
 
