@@ -23,7 +23,7 @@ import numpy as np
 from pcg_resp import FS_RESP, FS_WORK, SQI_MIN, analyse
 
 METHODS = ["AM", "FM", "BW", "LF"]
-NAME_RE = re.compile(r"^(?P<pid>[A-Za-z]+)_(?P<cond>[A-Za-z]+)(?:_(?P<ref>\d+(?:\.\d+)?))?_*$")
+NAME_RE = re.compile(r"^(?P<pid>[A-Za-z0-9]+)_(?P<cond>[A-Za-z]+)(?:_(?P<ref>\d+(?:\.\d+)?))?_*$")
 
 
 def parse_name(path):
