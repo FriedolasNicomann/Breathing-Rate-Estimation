@@ -1,7 +1,7 @@
 # Measurement protocol
 
 ## Setup
-1. Participant sits upright on a chair, wearing a fitted T-shirt.
+1. Participant wears a fitted T-shirt and stands for all three conditions.
 2. The participant places the stethoscope head on the skin under the shirt, at the same chest position for every recording. Hold it in place with a chest strap.
 3. Place the phone on a tripod, filming the chest from the side. The face is not in the frame.
 4. Set the input gain so the loudest heart sounds stay well below full scale.
@@ -15,7 +15,7 @@
 ## Conditions (in this order)
 | # | Condition | Instruction |
 |---|---|---|
-| 1 | still | breathe normally, sit quietly |
+| 1 | still / stand | stand still and breathe normally |
 | 2 | metronome | breathe in time with a metronome app at 6 breaths/min |
 | 3 | exercise | 1–2 min of stair climbing or squats, then record immediately |
 

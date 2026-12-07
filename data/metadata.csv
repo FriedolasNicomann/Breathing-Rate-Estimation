@@ -1,31 +1,31 @@
-file,participant,condition,video_breaths_per_min,dataset,recording_date,sensor_position,clipping_pct,notes
-Adam_still_14.wav,Adam,still,14,development,,,0.0,
-Adam_metronome_6.wav,Adam,metronome,6,development,,,0.0,
-Adam_exercise_16.wav,Adam,exercise,16,development,,,0.0,
-Nariman_still_21.wav,Nariman,still,21,development,,,0.0,
-Nariman_metronome_6.wav,Nariman,metronome,6,development,,,0.0,
-Nariman_exercise_36.wav,Nariman,exercise,36,development,,,0.0,
-Pablo_still_11.wav,Pablo,still,11,development,,,0.0,
-Pablo_metronome_6.wav,Pablo,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
-Pablo_exercise_15.wav,Pablo,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
-Nicolas_still.wav,Nicolas,still,,development,,,1.35,video count missing; clipping (gain too high)
-Nicolas_metronome.wav,Nicolas,metronome,,development,,,1.39,video count missing; clipping (gain too high)
-Nicolas_exercise.wav,Nicolas,exercise,,development,,,1.02,video count missing; clipping (gain too high)
-aayushma_stand_13_.wav,Aayushma,stand,13,test,,,0.0,
-aayushma_metronome_6.wav,Aayushma,metronome,6,test,,,0.0,
-aayushma_exercise_23_.wav,Aayushma,exercise,23,test,,,0.0,
-adi_stand_9.wav,Adi,stand,9,test,,,0.0,
-adi_metronome_6.wav,Adi,metronome,6,test,,,0.0,
-adi_exercise_14.wav,Adi,exercise,14,test,,,0.05,
-anam_stand_20.wav,Anam,stand,20,test,,,0.0,
-anam_metronome_6.wav,Anam,metronome,6,test,,,0.0,
-anam_exercise_24.wav,Anam,exercise,24,test,,,0.0,
-dings_stand_10.wav,Dings,stand,10,test,,,0.06,participant name missing; converted from .aup4 (lossless)
-dings_metronome_6.wav,Dings,metronome,6,test,,,0.32,participant name missing; converted from .aup4 (lossless); clipping (gain too high)
-dings_exercise_14.wav,Dings,exercise,14,test,,,1.21,participant name missing; converted from .aup4 (lossless); clipping (gain too high)
-mario_stand_13.wav,Mario,stand,13,test,,,0.02,
-mario_metronome_6.wav,Mario,metronome,6,test,,,0.01,
-mario_exercise_19.wav,Mario,exercise,19,test,,,1.39,clipping (gain too high)
-will_stand_22.wav,Will,stand,22,test,,,0.0,
-will_metronome_6_.wav,Will,metronome,6,test,,,0.0,first 2 s cut in Audacity before export
-will_exercise_24_.wav,Will,exercise,24,test,,,0.0,
+file,subject,condition,video_breaths_per_min,dataset,recording_date,sensor_position,clipping_pct,notes
+01_exercise_23.wav,01,exercise,23,test,,,0.0,
+01_metronome_6.wav,01,metronome,6,test,,,0.0,
+01_stand_13.wav,01,stand,13,test,,,0.0,
+02_exercise_16.wav,02,exercise,16,development,,,0.0,
+02_metronome_6.wav,02,metronome,6,development,,,0.0,
+02_still_14.wav,02,still,14,development,,,0.0,
+03_exercise_14.wav,03,exercise,14,test,,,0.05,
+03_metronome_6.wav,03,metronome,6,test,,,0.0,
+03_stand_9.wav,03,stand,9,test,,,0.0,
+04_exercise_24.wav,04,exercise,24,test,,,0.0,
+04_metronome_6.wav,04,metronome,6,test,,,0.0,
+04_stand_20.wav,04,stand,20,test,,,0.0,
+05_exercise_14.wav,05,exercise,14,test,,,1.21,converted from .aup4 (lossless); clipping (gain too high)
+05_metronome_6.wav,05,metronome,6,test,,,0.32,converted from .aup4 (lossless); clipping (gain too high)
+05_stand_10.wav,05,stand,10,test,,,0.06,converted from .aup4 (lossless)
+06_exercise_19.wav,06,exercise,19,test,,,1.39,clipping (gain too high)
+06_metronome_6.wav,06,metronome,6,test,,,0.01,
+06_stand_13.wav,06,stand,13,test,,,0.02,
+07_exercise_36.wav,07,exercise,36,development,,,0.0,
+07_metronome_6.wav,07,metronome,6,development,,,0.0,
+07_still_21.wav,07,still,21,development,,,0.0,
+08_exercise.wav,08,exercise,,development,,,1.02,video count missing; clipping (gain too high)
+08_metronome.wav,08,metronome,,development,,,1.39,video count missing; clipping (gain too high)
+08_still.wav,08,still,,development,,,1.35,video count missing; clipping (gain too high)
+09_exercise_15.wav,09,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
+09_metronome_6.wav,09,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
+09_still_11.wav,09,still,11,development,,,0.0,
+10_exercise_24.wav,10,exercise,24,test,,,0.0,
+10_metronome_6.wav,10,metronome,6,test,,,0.0,first 2 s cut in Audacity before export
+10_stand_22.wav,10,stand,22,test,,,0.0,
