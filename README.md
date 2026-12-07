@@ -46,7 +46,7 @@ python src/analysis.py results/v2 data/raw
 
 ## Dataset
 
-10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. Conditions: standing still with quiet breathing (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name. Subject 08 has no video count yet, so 27 recordings are labelled.
+10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name. Subject 08 has no video count yet, so 27 recordings are labelled.
 
 Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: every choice (envelope, fusion rule, AR order, harmonic check) was made on them only. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**.
 
