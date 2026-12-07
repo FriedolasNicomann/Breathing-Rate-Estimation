@@ -6,67 +6,71 @@ Biomedical Signal Processing project, 2026, topic 8.
 
 ## Goal
 
-Estimate breathing rate from phonocardiogram (PCG, heart sound) recordings and validate the estimates against breath counts taken from simultaneously recorded video. We compare several ways in which breathing changes the heart sounds:
+We estimate the breathing rate from phonocardiogram (PCG, heart sound) recordings and check the estimates against breath counts taken from a video recorded at the same time. Breathing changes the heart sounds in a few ways, and we turn each of them into a respiratory signal:
 
-| Method | Respiratory information used |
+| Surrogate | What it uses |
 |---|---|
-| **AM** | heart-sound amplitude per beat |
+| **AM** | heart sound amplitude per beat |
 | **FM** | beat-to-beat interval (respiratory sinus arrhythmia) |
 | **BW** | slow loudness envelope |
 | **LF** | low-frequency (< 1 Hz) content of the raw signal |
+| **PCA** | first principal component of the four above |
+
+The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index, with a check for a peak at half the frequency (harmonic check). All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
 
 ## Repository structure
 
 ```
 src/
-  pcg_resp.py          signal processing: filtering, beat detection, outliers, breathing rate
-  run_first_pass.py    runs the pipeline on all recordings and evaluates against video
+  pcg_resp.py        signal processing: filtering, envelope, beats, surrogates, rate estimators
+  run_pipeline.py    runs the pipeline on all recordings, writes results.csv and one figure per file
+  analysis.py        agreement with the video: tables, Bland-Altman, figures
 data/
-  raw/                 .wav recordings (not in Git, see data/README.md)
-  metadata.csv         one row per recording
-  README.md            naming convention and recording settings
+  raw/               .wav recordings (not in Git, see data/README.md)
+  metadata.csv       one row per recording
+  README.md          naming convention and recording settings
 results/
-  first_pass/          results of the first 12 recordings (development set)
-  full_dataset/        results of all 30 recordings
-docs/                  measurement protocol, notes
+  first_pass/        first version of the pipeline, 12 development recordings
+  full_dataset/      first version of the pipeline, all 30 recordings
+  v2/                current pipeline, all 30 recordings, statistics and figures
+docs/                measurement protocol
 ```
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-python src/run_first_pass.py data/raw out
+python src/run_pipeline.py data/raw results/v2
+python src/analysis.py results/v2 data/raw
 ```
 
-Output in `out/`:
-- `results.csv`: breathing rate per method and recording
-- `figures/`: one diagnostic plot per recording
-- `agreement.png`: estimate vs. video, Bland–Altman plot
+## Dataset
 
-## Status
+10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. Conditions: rest (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name. Subject 08 has no video count yet, so 27 recordings are labelled.
 
-- [x] Pipeline developed on the first 12 recordings (development set: 4 participants × 3 conditions)
-- [x] 10 participants × 3 conditions recorded (30 recordings)
-- [x] Pipeline run unchanged on the 18 new recordings (test set)
-- [ ] Video counts for Nicolas's recordings (from the video, not from the estimates)
-- [ ] Statistics (method comparison, conditions)
-- [ ] Report and presentation
+Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: every choice (envelope, fusion rule, AR order, harmonic check) was made on them only. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**.
 
-**Results on the test set** (18 new recordings, pipeline not changed after development):
+## Results (current pipeline, `results/v2`)
 
-| Method | Mean absolute error (breaths/min) | Within ±2/min |
-|---|---|---|
-| Fused (median of methods passing the quality check) | 1.0 | 15/18 |
-| AM, only estimates passing the quality check | 0.7 | 12/12 (6 rejected) |
-| AM, all estimates | 3.3 | 13/18 |
-| BW | 2.6 | 12/18 |
-| FM | 4.6 | 10/18 |
-| LF | 4.9 | 11/18 |
+| Set | n | MAE (breaths/min) | Bias | 95% limits of agreement | Within +-2/min |
+|---|---|---|---|---|---|
+| Development | 9 | 0.43 | -0.37 | -1.5 to 0.8 | 9/9 |
+| Test | 18 | 1.09 | -0.32 | -4.1 to 3.4 | 14/18 |
 
-See `results/full_dataset/`. The development-set results are in `results/first_pass/`.
+On the test set the main estimate is better than every single surrogate (Welch AM 1.8, BW 2.0, FM 2.9, LF 3.5 breaths/min). The AR spectrum is close to Welch for AM (1.1) but worse for the other surrogates, and peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise). See `results/v2/summary_*.csv` and the figures there.
 
 ## References and tools
 
-- Charlton P. H. et al. (2018). Breathing rate estimation from the electrocardiogram and photoplethysmogram: a review. *IEEE Rev. Biomed. Eng.* 11, 2–20.
-- Liang H., Lukkarinen S., Hartimo I. (1997). Heart sound segmentation algorithm based on heart sound envelogram. *Computers in Cardiology*, 105–108.
-- NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), Matplotlib (Hunter, 2007).
+- Charlton P. H. et al. (2018). Breathing rate estimation from the electrocardiogram and photoplethysmogram: a review. *IEEE Rev. Biomed. Eng.* 11, 2-20.
+- Charlton P. H. et al. (2016). An assessment of algorithms to estimate respiratory rate from the electrocardiogram and photoplethysmogram. *Physiol. Meas.* 37(4), 610-626.
+- Klum M. et al. (2020). Wearable cardiorespiratory monitoring employing a multimodal digital patch stethoscope. *Sensors* 20(7), 2033.
+- Liu Y. et al. (2024). RespEar: earable-based robust respiratory rate monitoring. arXiv:2407.06901.
+- Natarajan A. et al. (2021). Measurement of respiratory rate using wearable devices and applications to COVID-19 detection. *npj Digit. Med.* 4, 136.
+- Liang H., Lukkarinen S., Hartimo I. (1997). Heart sound segmentation algorithm based on heart sound envelogram. *Computers in Cardiology*, 105-108.
+- Pan J., Tompkins W. J. (1985). A real-time QRS detection algorithm. *IEEE Trans. Biomed. Eng.* 32(3), 230-236.
+- Welch P. D. (1967). The use of fast Fourier transform for the estimation of power spectra. *IEEE Trans. Audio Electroacoust.* 15(2), 70-73.
+- Bland J. M., Altman D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet* 1(8476), 307-310.
+- Rangayyan R. M. (2002). *Biomedical Signal Analysis: A Case-Study Approach.* Wiley-IEEE Press.
+- Sornmo L., Laguna P. (2005). *Bioelectrical Signal Processing in Cardiac and Neurological Applications.* Elsevier.
+- BSP lectures L04-L06 and L10, Hatvani J., PPKE ITK, 2026.
+- NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), Matplotlib (Hunter, 2007), pandas (McKinney, 2010).
