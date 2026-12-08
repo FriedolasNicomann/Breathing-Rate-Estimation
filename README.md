@@ -50,20 +50,20 @@ python src/analysis.py results/v2 data/raw
 
 ## Dataset
 
-10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name. Subject 08 has no video count yet, so 27 recordings are labelled.
+10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`still` / `stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name, so all 30 recordings are labelled. The counts of subject 08 came later than the others; for its metronome recording the reference is the protocol rate of 6/min.
 
-Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: the parameters (envelope, fusion rule, AR order) were chosen on them only. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**. The test set is not fully blind: the first version of the pipeline had already been run on all 30 recordings (`results/full_dataset`), and the idea of the harmonic check came from the metronome errors of subjects 02 and 10 in that run.
+Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: the parameters (envelope, fusion rule, AR order) were chosen on them only, when 9 of their 12 recordings had a video count. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**. The test set is not fully blind: the first version of the pipeline had already been run on all 30 recordings (`results/full_dataset`), and the idea of the harmonic check came from the metronome errors of subjects 02 and 10 in that run.
 
 ## Results (current pipeline, `results/v2`)
 
 | Set | n | MAE (breaths/min) | Bias | 95% limits of agreement | Within +-2/min |
 |---|---|---|---|---|---|
-| Development | 9 | 0.43 | -0.37 | -1.5 to 0.8 | 9/9 |
+| Development | 12 | 1.98 | 1.05 | -9.4 to 11.5 | 11/12 |
 | Test | 18 | 1.09 | -0.32 | -4.1 to 3.4 | 14/18 |
 
 On the test set the main estimate is better than every single surrogate (Welch AM 1.8, BW 2.0, FM 2.9, LF 3.5 breaths/min). The AR spectrum is slightly better than Welch for AM (1.7) but worse for the other surrogates and very sensitive to the model order. Peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise).
 
-Two checks against overfitting the development set. The first version (Shannon envelope, median fusion) had a test MAE of 1.03 (15/18 within 2/min): the current pipeline improved the development set (1.17 to 0.43) but not the test set. The metronome recording of subject 08 has no video count, but its rate is 6/min by protocol: the main estimate gives 23.9 there, and with this recording in the development set the highest-SQI fusion would go from 0.43 to 2.18, so the median fusion (0.76, test 1.37) or PCA (0.92, test 2.23) would have been chosen instead. See `results/v2/summary_*.csv` and the figures there.
+Two checks against overfitting the development set. The first version (Shannon envelope, median fusion) had a test MAE of 1.03 (15/18 within 2/min): the current pipeline improved the development set (1.17 to 0.43) but not the test set. The development error is high because of one recording: the metronome recording of subject 08 (6/min by protocol) is estimated at 23.9; without it the development MAE is 0.53. On the 9 development recordings we had when the choices were made the MAE was 0.43. With all 12, the highest-SQI fusion gets 1.98 while the median fusion gets 0.83 (test 1.37) and the Shannon envelope with PCA 0.58 (test 2.52), so the same selection rule would now pick another configuration. We kept the pipeline as it was, because we had already seen the test results. See `results/v2/summary_*.csv` and the figures there.
 
 ## References and tools
 

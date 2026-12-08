@@ -20,9 +20,9 @@ file,subject,condition,video_breaths_per_min,dataset,recording_date,sensor_posit
 07_exercise_36.wav,07,exercise,36,development,,,0.0,
 07_metronome_6.wav,07,metronome,6,development,,,0.0,
 07_still_21.wav,07,still,21,development,,,0.0,
-08_exercise.wav,08,exercise,,development,,,1.02,video count missing; clipping (gain too high)
-08_metronome.wav,08,metronome,,development,,,1.39,video count missing; clipping (gain too high)
-08_still.wav,08,still,,development,,,1.35,video count missing; clipping (gain too high)
+08_exercise_11.wav,08,exercise,11,development,,,1.02,clipping (gain too high)
+08_metronome_6.wav,08,metronome,6,development,,,1.39,clipping (gain too high); rate set by protocol (metronome)
+08_still_10.wav,08,still,10,development,,,1.35,clipping (gain too high)
 09_exercise_15.wav,09,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
 09_metronome_6.wav,09,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
 09_still_11.wav,09,still,11,development,,,0.0,
