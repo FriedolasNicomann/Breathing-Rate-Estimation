@@ -50,7 +50,8 @@ RESP_BAND = (0.08, 0.75)  # Hz, about 5 to 45 breaths/min
 HS_BAND = (20, 150)       # Hz, heart sound band
 SQI_MIN = 0.35            # minimum quality index for a surrogate to enter the median fusion
 AR_ORDER = 20             # AR model order, chosen on the development set (sweep 4-40)
-HARM_RATIO = 0.5          # half-frequency peak must reach this fraction of the main peak
+HARM_RATIO = 0.5          # sub-harmonic peak must reach this fraction of the main peak
+HARM_DIVS = (2, 3, 4)     # check f/2, f/3 and f/4 for the true breathing peak
 METHODS = ["AM", "FM", "BW", "LF"]
 ESTIMATORS = ["welch", "ar", "count"]
 
@@ -199,19 +200,21 @@ def ar_spectrum(y: np.ndarray, fs: float, order: int = AR_ORDER, nfft: int = 409
 
 
 def band_peak(f, P, harmonic_check=True):
-    """Peak in RESP_BAND, quality index, and the optional half-frequency correction."""
+    """Peak in RESP_BAND, quality index, and the optional sub-harmonic correction."""
     m = (f >= RESP_BAND[0]) & (f <= RESP_BAND[1])
     f, P = f[m], P[m]
     k = int(np.argmax(P))
     sqi = float(P[np.abs(f - f[k]) <= 0.03].sum() / P.sum())
     fk = f[k]
     if harmonic_check:
-        half = np.abs(f - fk / 2) <= 0.02
-        if half.any() and fk / 2 >= RESP_BAND[0]:
-            j = np.flatnonzero(half)[np.argmax(P[half])]
+        for n in HARM_DIVS:
+            sub = np.abs(f - f[k] / n) <= 0.02
+            if not sub.any() or f[k] / n < RESP_BAND[0]:
+                continue
+            j = np.flatnonzero(sub)[np.argmax(P[sub])]
             is_peak = 0 < j < len(P) - 1 and P[j] >= P[j - 1] and P[j] >= P[j + 1]
             if is_peak and P[j] >= HARM_RATIO * P[k]:
-                fk = f[j]
+                fk = min(fk, f[j])
     return 60 * fk, sqi, f, P
 
 

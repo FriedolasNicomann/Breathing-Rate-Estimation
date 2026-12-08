@@ -16,7 +16,7 @@ We estimate the breathing rate from phonocardiogram (PCG, heart sound) recording
 | **LF** | low-frequency (< 1 Hz) content of the raw signal |
 | **PCA** | first principal component of the four above |
 
-The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index. A check for a peak at half the frequency (harmonic check) is applied to every spectrum, but it never changed the main estimate; it only matters for the median and PCA fusion. All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
+The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index. A harmonic check is applied to every spectrum: if there is a clear peak at f/2, f/3 or f/4 with at least half the power of the main peak, the lowest of them is taken as the breathing rate. All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
 
 ## Repository structure
 
@@ -58,12 +58,12 @@ Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: 
 
 | Set | n | MAE (breaths/min) | Bias | 95% limits of agreement | Within +-2/min |
 |---|---|---|---|---|---|
-| Development | 12 | 1.98 | 1.05 | -9.4 to 11.5 | 11/12 |
+| Development | 12 | 0.50 | -0.46 | -1.7 to 0.8 | 12/12 |
 | Test | 18 | 1.09 | -0.32 | -4.1 to 3.4 | 14/18 |
 
-On the test set the main estimate is better than every single surrogate (Welch AM 1.8, BW 2.0, FM 2.9, LF 3.5 breaths/min). The AR spectrum is slightly better than Welch for AM (1.7) but worse for the other surrogates and very sensitive to the model order. Peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise).
+On the test set the main estimate is better than every single surrogate (Welch AM 1.9, BW 2.7, FM 2.9, LF 3.5 breaths/min). The AR spectrum is worse than Welch and very sensitive to the model order. Peak counting is clearly worse (about 5 breaths/min). The biggest errors are one metronome recording where the second harmonic (12/min) wins, and two recordings of subject 06 (low heart rate, clipping during exercise).
 
-Two checks against overfitting the development set. The first version (Shannon envelope, median fusion) had a test MAE of 1.03 (15/18 within 2/min): the current pipeline improved the development set (1.17 to 0.43) but not the test set. The development error is high because of one recording: the metronome recording of subject 08 (6/min by protocol) is estimated at 23.9; without it the development MAE is 0.53. On the 9 development recordings we had when the choices were made the MAE was 0.43. With all 12, the highest-SQI fusion gets 1.98 while the median fusion gets 0.83 (test 1.37) and the Shannon envelope with PCA 0.58 (test 2.52), so the same selection rule would now pick another configuration. We kept the pipeline as it was, because we had already seen the test results. See `results/v2/summary_*.csv` and the figures there.
+Two checks against overfitting the development set. The first version (Shannon envelope, median fusion) had a test MAE of 1.03 (15/18 within 2/min): the current pipeline improved the development set (1.17 to 0.43) but not the test set. When the counts of subject 08 arrived, its metronome recording (6/min by protocol) was estimated at 23.9, about four times the true rate, and the development MAE went to 1.98. The harmonic check only looked at f/2, so we extended it to f/2, f/3 and f/4. This was tested on the development set only: the error there drops to 0.50 (12/12 within 2/min), and with this check the highest-SQI fusion is again the best configuration on the development set. The test MAE of the main estimate does not change (1.09). The wider check also moves some weak spectra to a wrong sub-harmonic (for example AM and BW of 04 standing, 20/min read as 5 to 7), so some single surrogates get worse on the test set; these are never the ones with the highest quality index. We had already seen the test results before this change, so the test set is not blind for it either. See `results/v2/summary_*.csv` and the figures there.
 
 ## References and tools
 
