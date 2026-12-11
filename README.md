@@ -16,7 +16,7 @@ We estimate the breathing rate from phonocardiogram (PCG, heart sound) recording
 | **LF** | low-frequency (< 1 Hz) content of the raw signal |
 | **PCA** | first principal component of the four above |
 
-The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index. A harmonic check is applied to every spectrum: if there is a clear peak at f/2, f/3 or f/4 with at least half the power of the main peak, the lowest of them is taken as the breathing rate. All methods come from the BSP lectures (filtering L04, envelope and event detection L05, spectral estimation L06, PCA L10).
+The breathing rate of each surrogate is estimated with a Welch periodogram, an AR spectrum (Yule-Walker, order 20) and by counting peaks in the time domain. The main estimate takes the Welch rate of the surrogate with the best spectral quality index. A harmonic check is applied to every spectrum: if there is a clear peak at f/2, f/3 or f/4 with at least half the power of the main peak, the lowest of them is taken as the breathing rate.
 
 ## Repository structure
 
@@ -78,5 +78,4 @@ Two checks against overfitting the development set. The first version (Shannon e
 - Bland J. M., Altman D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet* 1(8476), 307-310.
 - Rangayyan R. M. (2002). *Biomedical Signal Analysis: A Case-Study Approach.* Wiley-IEEE Press.
 - Sornmo L., Laguna P. (2005). *Bioelectrical Signal Processing in Cardiac and Neurological Applications.* Elsevier.
-- BSP lectures L04-L06 and L10, Hatvani J., PPKE ITK, 2026.
 - NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), Matplotlib (Hunter, 2007), pandas (McKinney, 2010).
