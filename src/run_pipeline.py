@@ -4,7 +4,7 @@ run_pipeline.py - Run the PCG breathing rate pipeline on all recordings.
 Usage:
     python src/run_pipeline.py data/raw results/v2
 
-Files must be named <subject>_<condition>[_<video breaths/min>].wav, e.g. 02_still_14.wav.
+Files must be named <subject>_<condition>[_<video breaths/min>].wav, e.g. 02_stand_14.wav.
 For every recording the main configuration (Hilbert envelope, harmonic check) is run
 together with the variants used in the report (other envelopes, no harmonic check).
 

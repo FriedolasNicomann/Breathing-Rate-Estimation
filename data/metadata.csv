@@ -4,7 +4,7 @@ file,subject,condition,video_breaths_per_min,dataset,recording_date,sensor_posit
 01_stand_13.wav,01,stand,13,test,,,0.0,
 02_exercise_16.wav,02,exercise,16,development,,,0.0,
 02_metronome_6.wav,02,metronome,6,development,,,0.0,
-02_still_14.wav,02,still,14,development,,,0.0,
+02_stand_14.wav,02,stand,14,development,,,0.0,
 03_exercise_14.wav,03,exercise,14,test,,,0.05,
 03_metronome_6.wav,03,metronome,6,test,,,0.0,
 03_stand_9.wav,03,stand,9,test,,,0.0,
@@ -19,13 +19,13 @@ file,subject,condition,video_breaths_per_min,dataset,recording_date,sensor_posit
 06_stand_13.wav,06,stand,13,test,,,0.02,
 07_exercise_36.wav,07,exercise,36,development,,,0.0,
 07_metronome_6.wav,07,metronome,6,development,,,0.0,
-07_still_21.wav,07,still,21,development,,,0.0,
+07_stand_21.wav,07,stand,21,development,,,0.0,
 08_exercise_11.wav,08,exercise,11,development,,,1.02,clipping (gain too high)
 08_metronome_6.wav,08,metronome,6,development,,,1.39,clipping (gain too high); rate set by protocol (metronome)
-08_still_10.wav,08,still,10,development,,,1.35,clipping (gain too high)
+08_stand_10.wav,08,stand,10,development,,,1.35,clipping (gain too high)
 09_exercise_15.wav,09,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
 09_metronome_6.wav,09,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
-09_still_11.wav,09,still,11,development,,,0.0,
+09_stand_11.wav,09,stand,11,development,,,0.0,
 10_exercise_24.wav,10,exercise,24,test,,,0.0,
 10_metronome_6.wav,10,metronome,6,test,,,0.0,first 2 s cut in Audacity before export
 10_stand_22.wav,10,stand,22,test,,,0.0,

@@ -15,7 +15,7 @@
 ## Conditions (in this order)
 | # | Condition | Instruction |
 |---|---|---|
-| 1 | still / stand | stand still and breathe normally |
+| 1 | stand | stand still and breathe normally |
 | 2 | metronome | breathe in time with a metronome app at 6 breaths/min |
 | 3 | exercise | 1–2 min of stair climbing or squats, then record immediately |
 
