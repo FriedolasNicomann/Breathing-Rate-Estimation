@@ -1,39 +1,4 @@
-"""
-pcg_resp.py - Breathing rate estimation from PCG recordings.
-
-BSP project 2026, topic 8: "Breathing Rate Estimation from PCG Signals Using Reference
-Video Measurements".
-
-Every step follows the BSP flow chart from the lectures (filtering, event detection,
-feature extraction):
-    1. Load WAV, cut leading/trailing digital silence, measure clipping.
-    2. Anti-alias filter and downsample to 1 kHz (L06, aliasing).
-    3. Butterworth band-pass 20-150 Hz, zero phase (L04, filter classes).
-    4. Envelope of the heart sounds: local energy with a Hanning window (L05).
-    5. Beat detection: heart period from the autocorrelation, then find_peaks with a
-       minimum distance (L05, decision rules).
-    6. Outliers: beat intervals far from the local median, amplitudes beyond
-       5 * median(|x| / 0.6745) (the robust threshold from L10, spike sorting).
-    7. Respiratory surrogates at 4 Hz:
-         AM - heart sound amplitude per beat
-         FM - beat-to-beat interval (respiratory sinus arrhythmia)
-         BW - slow envelope (loudness)
-         LF - raw signal below 1 Hz (sensor pressure / chest movement)
-    8. Breathing rate from each surrogate with three estimators:
-         Welch periodogram (L06, non-parametric)
-         AR spectrum, Yule-Walker / autocorrelation method (L06, parametric)
-         peak counting in the time domain (L05, decision rule on the surrogate)
-    9. Fusion: the surrogate with the highest quality index (main result), the median of
-       the surrogates above SQI_MIN, or the first principal component of all
-       surrogates (L10, PCA).
-   10. Harmonic check: if the spectrum also has a clear peak at half the chosen
-       frequency, the half frequency is taken (Fourier series harmonics, L06).
-
-Libraries: NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020).
-References: Rangayyan (2002) Biomedical Signal Analysis; Sornmo and Laguna (2005)
-Bioelectrical Signal Processing; Charlton et al. (2018) IEEE Rev. Biomed. Eng. 11:2-20
-for the AM/FM/BW respiratory modulations.
-"""
+# breathing rate from heart sounds (BSP project 2026, topic 8)
 
 from __future__ import annotations
 
@@ -79,12 +44,14 @@ def clipping_fraction(x: np.ndarray, level: float = 0.99) -> float:
     return float(np.mean(np.abs(x) >= level))
 
 
+# resample_poly also does the anti-alias filtering
 def downsample(x: np.ndarray, fs: int, fs_out: int = FS_WORK) -> np.ndarray:
     g = np.gcd(fs, fs_out)
     return signal.resample_poly(x, fs_out // g, fs // g)
 
 
 # ---------------------------------------------------------------- filters
+# Butterworth, forward and backward so there is no phase shift
 def bandpass(x, fs, lo, hi, order=4):
     sos = signal.butter(order, [lo, hi], btype="band", fs=fs, output="sos")
     return signal.sosfiltfilt(sos, x)
@@ -123,6 +90,7 @@ ENVELOPES = {"local_energy": local_energy_envelope, "hilbert": hilbert_envelope,
 
 
 # ---------------------------------------------------------------- beats
+# rough heart period from the autocorrelation
 def heart_period_prior(env: np.ndarray, fs: int) -> float:
     e = env - env.mean()
     ac = signal.correlate(e, e, mode="full", method="fft")[len(e) - 1:]
@@ -167,6 +135,7 @@ def robust_outliers(x: np.ndarray, k: int = 5, n_sigma: float = 5.0):
 
 
 # ---------------------------------------------------------------- surrogates
+# one value per beat, interpolated to 4 Hz
 def to_resp_signal(t: np.ndarray, v: np.ndarray, t_end: float) -> np.ndarray:
     # grid on multiples of 1/FS_RESP, so all surrogates share the same time axis
     tt = np.arange(np.ceil(t[0] * FS_RESP), np.floor(min(t[-1], t_end) * FS_RESP) + 1) / FS_RESP
@@ -177,12 +146,14 @@ def to_resp_signal(t: np.ndarray, v: np.ndarray, t_end: float) -> np.ndarray:
     return bandpass(y, FS_RESP, *RESP_BAND, order=2)
 
 
+# used for BW (envelope) and LF (raw signal)
 def slow_component(x: np.ndarray, fs: int) -> np.ndarray:
     y = signal.resample_poly(lowpass(x, fs, 1.0), 1, fs // FS_RESP)
     return bandpass(y, FS_RESP, *RESP_BAND, order=2)
 
 
 # ---------------------------------------------------------------- rate estimators
+# Welch and AR spectra
 def welch_spectrum(y: np.ndarray, fs: float):
     nper = min(len(y), int(32 * fs))
     f, P = signal.welch(y, fs, nperseg=nper, nfft=max(4096, nper))
@@ -266,6 +237,7 @@ class Result:
     debug: dict = field(default_factory=dict)
 
 
+# AM = beat amplitude, FM = beat interval, BW = slow envelope, LF = below 1 Hz
 def analyse(path: str, name: str | None = None, envelope: str = "hilbert",
             harmonic_check: bool = True) -> Result:
     x_raw, fs_raw = load_wav(path)

@@ -1,23 +1,4 @@
-"""
-analysis.py - Agreement between the PCG estimates and the video reference.
-
-Usage:
-    python src/analysis.py results/v2 data/raw
-
-Reads results.csv from run_pipeline.py and writes to the same folder:
-    summary_methods.csv      error per estimator and surrogate, dev and test set
-    summary_conditions.csv   error of the main estimate per condition
-    summary_variants.csv     envelope / harmonic check variants (ablation)
-    ar_order.csv             AR order sweep on the development set
-    fig_agreement.png        estimate vs video and Bland-Altman plot (main estimate)
-    fig_methods.png          MAE per surrogate and estimator (test set)
-    fig_conditions.png       absolute error per condition
-    fig_ar_order.png         AR order sweep (development set)
-    fig_clipping.png         absolute error vs amount of clipping
-
-Statistics: mean absolute error, bias and 95% limits of agreement (Bland and Altman,
-1986), share of recordings within +-2 breaths/min, Pearson correlation.
-"""
+# compare the estimates with the video counts: python src/analysis.py results/v2 data/raw
 
 import os
 import sys
@@ -43,6 +24,7 @@ plt.rcParams.update({"font.size": 9, "axes.edgecolor": "#666666", "axes.labelcol
                      "axes.spines.right": False})
 
 
+# MAE, bias and 95% limits of agreement (Bland-Altman)
 def agreement(est, ref):
     e = np.asarray(est, float) - np.asarray(ref, float)
     ok = np.isfinite(e)

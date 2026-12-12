@@ -50,9 +50,9 @@ python src/analysis.py results/v2 data/raw
 
 ## Dataset
 
-10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`stand`), paced breathing with a metronome at 6/min, and right after light exercise. The video breath count is in the file name, so all 30 recordings are labelled.
+10 subjects (anonymised as 01 to 10) x 3 conditions = 30 recordings of about 60 s, 48 kHz mono. All recordings were made standing. Conditions: standing still with quiet breathing (`stand`), right after light exercise, and paced breathing with a metronome at 6/min. The video breath count is in the file name, so all 30 recordings are labelled.
 
-Subjects 02, 07, 08 and 09 were recorded first and used as **development set**: the parameters (envelope, fusion rule, AR order) were chosen on them only, when 9 of their 12 recordings had a video count. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**. The test set is not fully blind: the first version of the pipeline had already been run on all 30 recordings (`results/full_dataset`), and the idea of the harmonic check came from the metronome errors of subjects 02 and 10 in that run.
+Subjects 02, 07, 08 and 09 are the **development set**: the parameters (envelope, fusion rule, AR order) were chosen on them only, when 9 of their 12 recordings had a video count. Subjects 01, 03, 04, 05, 06 and 10 are the **test set**. The test set is not fully blind: the first version of the pipeline had already been run on all 30 recordings (`results/full_dataset`), and the idea of the harmonic check came from the metronome errors of subjects 02 and 10 in that run.
 
 ## Results (current pipeline, `results/v2`)
 
