@@ -42,6 +42,8 @@ docs/                measurement protocol
 
 ## How to run
 
+The recordings are not in the repository (participant data). Download them from the team's private Google Drive (access on request) and put the `.wav` files in `data/raw/`.
+
 ```bash
 pip install -r src/requirements.txt
 python src/run_pipeline.py data/raw results/v2
