@@ -21,7 +21,7 @@ file,subject,condition,video_breaths_per_min,dataset,recording_date,sensor_posit
 07_metronome_6.wav,07,metronome,6,development,,,0.0,
 07_stand_21.wav,07,stand,21,development,,,0.0,
 08_exercise_11.wav,08,exercise,11,development,,,1.02,clipping (gain too high)
-08_metronome_6.wav,08,metronome,6,development,,,1.39,clipping (gain too high); rate set by protocol (metronome)
+08_metronome_6.wav,08,metronome,6,development,,,1.39,clipping (gain too high)
 08_stand_10.wav,08,stand,10,development,,,1.35,clipping (gain too high)
 09_exercise_15.wav,09,exercise,15,development,,,0.0,8 s silence at start (trimmed in code)
 09_metronome_6.wav,09,metronome,6,development,,,0.0,69 s silence at start (trimmed in code)
