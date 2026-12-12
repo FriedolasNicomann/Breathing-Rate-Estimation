@@ -1,6 +1,6 @@
 # Data
 
-The raw recordings are **not stored in Git**, because they are large and contain participant data. They are shared within the team via <!-- TODO: link to shared drive / Teams folder -->.
+The raw recordings are **not stored in Git**, because they are large and contain participant data. They are shared within the team via Google Drive.
 
 To run the code, put the `.wav` files into `data/raw/` on your own computer.
 
@@ -13,7 +13,7 @@ To run the code, put the `.wav` files into `data/raw/` on your own computer.
 Example: `02_stand_14.wav`. Subjects are anonymised with a two-digit ID (01 to 10), the same IDs as the folders on the shared drive.
 
 - **Conditions** (all recorded standing): `stand` (standing still, quiet breathing), `metronome` (paced breathing, 6/min), `exercise` (directly after light exercise)
-- **Video breaths per minute:** number of breaths counted in the reference video over the recording (about 60 s). Leave the number out if it has not been counted yet.
+- **Video breaths per minute:** number of breaths counted in the reference video over the recording (about 60 s).
 
 ## metadata.csv
 
