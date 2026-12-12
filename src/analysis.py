@@ -141,7 +141,7 @@ def fig_ar_order(ar, out):
     for m, col in [("AM", "#257de0"), ("BW", "#f47230"), ("best", "#00b894")]:
         ax.plot(ar.order, ar[m], color=col, lw=2, marker="o", ms=4, label=m if m != "best" else "highest SQI")
     ax.axvline(pr.AR_ORDER, color="#666666", ls="--", lw=0.8)
-    ax.set(xlabel="AR model order", ylabel="MAE (breaths/min)", title="AR order, development set (n = 9)")
+    ax.set(xlabel="AR model order", ylabel="MAE (breaths/min)", title="AR order, development set (n = 12)")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out, dpi=150)
