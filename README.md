@@ -1,6 +1,6 @@
 # Breathing Rate Estimation from Phonocardiogram (PCG) Signals Using Reference Video Measurements
 
-Biomedical Signal Processing (BSP) project, 2026, topic 8. Pázmány Péter Catholic University, Faculty of Information Technology and Bionics (PPKE ITK). Instructor: J. Hatvani.
+Biomedical Signal Processing (BSP) project, 2026, topic 8. Pázmány Péter Catholic University, Faculty of Information Technology and Bionics (PPKE ITK). Instructors: J. Hatvani, M. Goda.
 
 **Team:** Pablo Rimoldi, Sebastian Urrea, Nicolas Friedmann
 
